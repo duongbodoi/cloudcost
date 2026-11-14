@@ -63,6 +63,7 @@ module "lambda" {
   common_files = [
     "${var.lambdas_dir}/common/notify.py",
     "${var.lambdas_dir}/common/pricing.py",
+    "${var.lambdas_dir}/daily_scan/idle.py", # lambda_function.py có "from idle import ..." – thiếu file này Lambda lỗi ngay khi chạy
   ]
   policy_json = local.policy_json
 
@@ -70,11 +71,11 @@ module "lambda" {
   memory_size = 512
 
   environment = {
-    TOPIC_ARN           = var.topic_arn
-    MONITOR_ALL_REGIONS = tostring(var.monitor_all_regions)
-    SNAPSHOT_AGE_DAYS   = tostring(var.snapshot_age_days)
-    IDLE_CPU_THRESHOLD  = tostring(var.idle_cpu_threshold)
-    IDLE_DAYS           = tostring(var.idle_days)
+    TOPIC_ARN          = var.topic_arn
+    ALL_REGIONS        = tostring(var.monitor_all_regions) # đúng tên Lambda đọc (CONVENTIONS mục 6)
+    SNAPSHOT_AGE_DAYS  = tostring(var.snapshot_age_days)
+    IDLE_CPU_THRESHOLD = tostring(var.idle_cpu_threshold)
+    IDLE_DAYS          = tostring(var.idle_days)
   }
 }
 
