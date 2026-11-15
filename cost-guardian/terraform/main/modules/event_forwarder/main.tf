@@ -143,10 +143,20 @@ resource "aws_cloudformation_stack_set" "this" {
   depends_on = [aws_iam_role_policy.admin, aws_iam_role_policy.exec, aws_iam_role_policy.forwarder]
 }
 
-# Một "bản sao" của stack cho mỗi Region đích
-resource "aws_cloudformation_stack_set_instance" "this" {
-  for_each = toset(local.target_regions)
+# Các stack instance ở MỌI Region đích, tạo bằng MỘT thao tác StackSet.
+# API CreateStackInstances nhận cả danh sách Region và tự chạy song song theo
+# operation_preferences. (Cách cũ: mỗi Region một tài nguyên -> 16 thao tác riêng,
+# StackSet chỉ chạy một thao tác mỗi lúc nên phải xếp hàng, mất khoảng 25 phút.)
+resource "aws_cloudformation_stack_instances" "this" {
+  count = length(local.target_regions) > 0 ? 1 : 0 # chỉ Region trung tâm -> không cần instance nào
 
-  stack_set_name            = aws_cloudformation_stack_set.this.name
-  stack_set_instance_region = each.key
+  stack_set_name = aws_cloudformation_stack_set.this.name
+  accounts       = [local.account_id]
+  regions        = sort(tolist(local.target_regions))
+
+  # Chạy mọi Region cùng lúc. (max_concurrent_* và failure_tolerance_* của StackSet
+  # tính theo số TÀI KHOẢN trong mỗi Region; hệ thống chỉ có 1 tài khoản nên để mặc định.)
+  operation_preferences {
+    region_concurrency_type = "PARALLEL"
+  }
 }

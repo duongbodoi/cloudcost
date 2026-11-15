@@ -2,6 +2,9 @@
 
 Công cụ tự động giám sát và tối ưu chi phí AWS – Nhóm 11, môn Điện toán đám mây (2627I_INT3319_1).
 
+> **Muốn cài đặt và sử dụng?** Xem [hướng dẫn cài đặt cho người dùng](../README.md) ở thư mục gốc của repo.
+> Trang này dành cho **nhóm phát triển**: quy ước, phân công, cách làm việc với repo.
+
 > **Đọc [`CONVENTIONS.md`](CONVENTIONS.md) trước khi bắt đầu.**
 > Việc đang làm: **[Giai đoạn 1 – phân công và tiêu chí hoàn thành](docs/giai-doan-1.md)**.
 
@@ -68,7 +71,7 @@ vì thay đổi ảnh hưởng cả 3 Lambda.
 
 ## Quy trình làm việc
 
-1. Tạo nhánh từ   `, tên tự đặt.
+1. Tạo nhánh từ `main`, tên tự đặt.
 2. Code + thêm sự kiện mẫu / fixture + chạy test.
 3. Tạo Pull Request, điền checklist trong mẫu PR.
 4. Nhóm trưởng review rồi gộp vào `main`.
