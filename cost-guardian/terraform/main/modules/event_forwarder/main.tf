@@ -158,5 +158,7 @@ resource "aws_cloudformation_stack_instances" "this" {
   # tính theo số TÀI KHOẢN trong mỗi Region; hệ thống chỉ có 1 tài khoản nên để mặc định.)
   operation_preferences {
     region_concurrency_type = "PARALLEL"
+    max_concurrent_count    = 1
+    failure_tolerance_count = 0
   }
 }
